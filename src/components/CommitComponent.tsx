@@ -29,7 +29,7 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
   return (
     <div className="bg-zinc-900 border cursor-pointer border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-all duration-200 hover:shadow-lg hover:shadow-zinc-900/20">
       <div className="flex items-start gap-4">
-        {/* Avatar */}
+
         <div className="flex-shrink-0">
           <img
             src={commit.author?.avatar_url || "/placeholder.svg?height=40&width=40"}
@@ -38,16 +38,14 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
           />
         </div>
 
-        {/* Content */}
         <div className="flex-1 min-w-0">
-          {/* Header */}
+
           <div className="flex items-center gap-2 mb-2">
             <span className="text-white font-medium">{commit.author?.login || commit.commit.author.name}</span>
             <span className="text-zinc-500">committed</span>
             <time className="text-zinc-400 text-sm">{formatDate(commit.commit.author.date)}</time>
           </div>
 
-          {/* Commit Message */}
           <div className="mb-3">
             <p className="text-zinc-200 font-medium mb-1">{getCommitMessagePreview(commit.commit.message)}</p>
             {hasMultipleLines(commit.commit.message) && (
@@ -55,9 +53,8 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
             )}
           </div>
 
-          {/* Commit Info */}
           <div className="flex items-center gap-4 text-sm">
-            {/* SHA */}
+
             <div className="flex items-center gap-2">
               <svg className="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -72,7 +69,6 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
               </code>
             </div>
 
-            {/* Verification */}
             {commit.commit.verification.verified && (
               <div className="flex items-center gap-1">
                 <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
@@ -86,7 +82,6 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
               </div>
             )}
 
-            {/* Comments */}
             {commit.commit.comment_count > 0 && (
               <div className="flex items-center gap-1">
                 <svg className="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,7 +96,6 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
               </div>
             )}
 
-            {/* Parents (merge indicator) */}
             {commit.parents.length > 1 && (
               <div className="flex items-center gap-1">
                 <svg className="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +112,6 @@ export default function CommitsList({ commit }: {commit:GitHubCommit}) {
           </div>
         </div>
 
-        {/* Actions */}
         <div className="flex-shrink-0">
           <a
             href={commit.html_url}

@@ -21,7 +21,6 @@ export default function UsernameComponent({ user }: { user: GitHubUser }) {
                             <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-zinc-950"></div>
                         </div>
 
-                        {/* User Info */}
                         <div className="space-y-1">
                             <h3 className="text-lg font-semibold text-white">{user.name ?? "Sin nombre"}</h3>
                             <p className="text-sm text-zinc-400">@{user.login}</p>
