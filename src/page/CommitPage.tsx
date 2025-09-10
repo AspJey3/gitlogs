@@ -3,12 +3,16 @@ import { useParams } from "react-router-dom";
 import type { GitHubCommit } from "../interface/CommitsI";
 import CommitsList from "../components/CommitComponent";
 import BackButton from "../components/BackButtonComponent";
+import type { GitHubBranch } from "../interface/GitHubBranchI";
 
 export default function CommitPage() {
 
     const { owner, repo } = useParams<{ owner: string; repo: string }>();
 
     const [commits, setCommits] = useState<GitHubCommit[] | []>([]);
+    const [branchs, setBranchs] = useState<GitHubBranch[] | []>([])
+    const [selectedBranch, setSelectedBranch] = useState(branchs?.[0]?.name || "");
+    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         const commitsFetch = async () => {
@@ -22,13 +26,46 @@ export default function CommitPage() {
         }
 
         commitsFetch()
+        //Eslint 
     }, [])
+
+    useEffect(() => {
+        const fetchBranches = async () => {
+            const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/branches`, {
+                headers: { Authorization: `Bearer ${import.meta.env.VITE_TOKEN_GITHUB}` },
+            });
+            const data = await res.json();
+            setBranchs(data);
+            if (data.length > 0) setSelectedBranch(data[0].name); // inicializa la primera rama
+        };
+        fetchBranches();
+    }, [owner, repo]);
+
+    useEffect(() => {
+        if (!selectedBranch) return;
+
+        const fetchCommits = async () => {
+            setLoading(true);
+            const res = await fetch(
+                `https://api.github.com/repos/${owner}/${repo}/commits?sha=${selectedBranch}`,
+                { headers: { Authorization: `Bearer ${import.meta.env.VITE_TOKEN_GITHUB}` } }
+            );
+            const data = await res.json();
+            setCommits(data);
+            setLoading(false);
+        };
+        fetchCommits();
+    }, [selectedBranch, owner, repo]);
+
+    const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setSelectedBranch(e.target.value);
+        console.log(selectedBranch)
+    };
 
     return (
         <div className="min-h-screen bg-zinc-950 p-6">
             <BackButton></BackButton>
             <div className="max-w-4xl mx-auto">
-                {/* Header */}
                 <div className="mb-8">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="p-2 bg-zinc-900 rounded-lg border border-zinc-800">
@@ -46,7 +83,17 @@ export default function CommitPage() {
                         </div>
                     </div>
 
-    
+                    <select
+                        value={selectedBranch}
+                        onChange={handleChange}
+                        name="branchs" id="branchs" className="bg-zinc-800 text-white px-2 py-1 outline-none rounded-lg  mb-4 border-zinc-700">
+                        {branchs?.map((branch, index) => (
+                            <option key={index} value={branch.name}>
+                                {branch.name}
+                            </option>
+                        ))}
+                    </select>
+
                     <div className="flex items-center gap-6 p-4 bg-zinc-900 border border-zinc-800 rounded-lg">
                         <div className="flex items-center gap-2">
                             <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,13 +131,19 @@ export default function CommitPage() {
                     </div>
                 </div>
 
-                <div className="space-y-4">
-                    {commits.map((commit) => (
-                        <CommitsList key={commit.sha} commit={commit} />
-                    ))}
-                </div>
+                {loading ? (
+                    <p>Cargando commits...</p>
+                ) : commits.length > 0 ? (
+                    <div className="space-y-4">
+                        {commits.map((c) => (
+                            <CommitsList key={c.sha} commit={c} />
+                        ))}
+                    </div>
+                ) : (
+                    <p>No hay commits en esta rama</p>
+                )}
 
-    
+
                 <div className="mt-8 text-center">
                     <button className="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-lg border border-zinc-700 hover:border-zinc-600 transition-all duration-200">
                         Load more commits
