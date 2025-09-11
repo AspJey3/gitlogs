@@ -9,14 +9,13 @@ export default function PageMain() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // 🔹 Petición inicial al montar el componente
   useEffect(() => {
     const fetchDefaultUser = async () => {
       setIsLoading(true);
       setError(null);
 
       try {
-        const res = await fetch(`https://api.github.com/users/AspJey3`, {
+        const res = await fetch(`https://api.github.com/users/Microsoft`, {
           headers: {
             Authorization: `Bearer ${import.meta.env.VITE_TOKEN_GITHUB}`,
           },
@@ -37,16 +36,14 @@ export default function PageMain() {
     };
 
     fetchDefaultUser();
-  }, []); // solo la primera vez que carga el componente
+  }, []); 
 
-  // 🔹 Captura el input
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserSearchTerm(e.target.value);
     // Limpiar error previo cuando el usuario empiece a escribir
     if (error) setError(null);
   };
 
-  // 🔹 Buscar al presionar el botón
   const handleSearch = async () => {
     if (!userSearchTerm.trim()) return;
 

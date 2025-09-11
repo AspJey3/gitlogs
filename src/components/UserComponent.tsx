@@ -87,7 +87,6 @@ export default function UsernameComponent({ user }: { user: GitHubUser }) {
                         
                         <a
                             href={`/repositorio/${user.login}`}
-                            target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors duration-200 border border-zinc-700 hover:border-zinc-600"
                         >

@@ -155,7 +155,6 @@ export default function RepositorioComponent({ repositorio }: { repositorio: Git
             </div>
             <a
                 href={`/repositorio/${repositorio.owner?.login}/${repositorio.name}`}
-                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-40 mt-5 items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors duration-200 border border-zinc-700 hover:border-zinc-600"
             >
